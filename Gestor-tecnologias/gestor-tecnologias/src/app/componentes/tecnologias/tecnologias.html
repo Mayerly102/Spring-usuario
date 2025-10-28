@@ -1,0 +1,36 @@
+<div class="container">
+  <h2 class="text-center mb-4 text-primary">Gestor de Tecnologías</h2>
+
+  <table class="table table-bordered text-center align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Mensaje</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (tec of tecnologias; track tec.nombre) {
+        <tr [ngClass]="{
+          'table-primary': tec.tipo === 'Frontend',
+          'table-success': tec.tipo === 'Backend',
+          'table-warning': tec.tipo === 'Base de Datos'
+        }">
+          <td>{{ $index + 1 }}</td>
+          <td>{{ tec.nombre }}</td>
+          <td>{{ tec.tipo }}</td>
+          <td>
+            @if (tec.tipo === 'Frontend') {
+              <span>Se ejecuta en el navegador</span>
+            } @else if (tec.tipo === 'Backend') {
+              <span>Se ejecuta en el servidor</span>
+            } @else if (tec.tipo === 'Base de Datos') {
+              <span>Almacena información</span>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
